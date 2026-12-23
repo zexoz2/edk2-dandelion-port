@@ -116,7 +116,7 @@ _Entry:
 	ldr		x0, =0x7BEE0000	/* candidate fb_base from dtbo */
 	ldr		w1, =0x00FF00FF		/* ARGB magenta (A=0xFF, R=0xFF, G=0x00, B=0xFF) */
 	mov		w2, #720			/* width */
-	mov		w3, #8			/* height = 8 lines */
+	mov		w3, #80			/* height = 8 lines */
 	mov		x4, x0
 	mov		w5, #720 * 4		/* stride in bytes */
 1:	mov		w6, #720
