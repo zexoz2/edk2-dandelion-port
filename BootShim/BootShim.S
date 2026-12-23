@@ -113,22 +113,23 @@ _Entry:
 	 * Try 0x5E605000 first (inside 512 MB DRAM).  If that fails we'll
 	 * see no bar; PlatformPei/SimpleFbDxe will repaint later.
 	 */
-	ldr		x0, =0x7D410000	/* candidate fb_base from dtbo */
-	ldr		w1, =0x00FF00FF		/* ARGB magenta (A=0xFF, R=0xFF, G=0x00, B=0xFF) */
-	mov		w2, #720			/* width */
-	mov		w3, #80			/* height = 8 lines */
-	mov		x4, x0
-	mov		w5, #720 * 4		/* stride in bytes */
-1:	mov		w6, #720
-2:	str		w1, [x4], #4
-	subs	w6, w6, #1
-	b.ne	2b
-	add		x4, x4, #0		/* no padding: stride == width*4 */
-	subs	w3, w3, #1
-	b.ne	1b
-	dsb		ish
+//  ldr   x0, =0x7BEE0000          /* candidate fb_base from dtbo */
+//  ldr   w1, =0x00FF00FF          /* ARGB magenta (A=0xFF, R=0xFF, G=0x00, B=0xFF) */
+//  mov   w2, #720                 /* width */
+//  mov   w3, #80                  /* height */
+//  mov   x4, x0
+//  mov   w5, #720 * 4             /* stride in bytes */
+// 1:  mov   w6, #720
+// 2:  str   w1, [x4], #4
+//  subs  w6, w6, #1
+//  b.ne  2b
+//  add   x4, x4, #0               /* no padding: stride == width*4 */
+//  subs  w3, w3, #1
+//  b.ne  1b
+//  dsb   ish
 
-	br		x5
+    br    x5
+
 
 _Dead:
 	/* We should never get here */
