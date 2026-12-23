@@ -113,7 +113,7 @@ _Entry:
 	 * Try 0x5E605000 first (inside 512 MB DRAM).  If that fails we'll
 	 * see no bar; PlatformPei/SimpleFbDxe will repaint later.
 	 */
-	ldr		x0, =0x7BEE0000	/* candidate fb_base from dtbo */
+	ldr		x0, =0x7D410000	/* candidate fb_base from dtbo */
 	ldr		w1, =0x00FF00FF		/* ARGB magenta (A=0xFF, R=0xFF, G=0x00, B=0xFF) */
 	mov		w2, #720			/* width */
 	mov		w3, #80			/* height = 8 lines */
