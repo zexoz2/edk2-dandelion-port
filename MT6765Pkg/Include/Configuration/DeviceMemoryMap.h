@@ -64,20 +64,21 @@ static ARM_MEMORY_REGION_DESCRIPTOR_EX gDeviceMemoryDescriptorEx[] = {
     {"Periphs",           0x00000000, 0x1B000000,  AddMem, MEM_RES, UNCACHEABLE,  RtCode,   NS_DEVICE},
 
 //--------------------- DDR --------------------- */
-// DDR: 512 MB total, base 0x40000000, end 0x60000000 (stock DTB memory node)
+// Expanded DRAM mapping for 4GB Redmi 9A (base 0x40000000)
     {"HLOS 0",            0x40000000, 0x00C00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK_XN},
     {"UEFI Stack",        0x40C00000, 0x00040000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK},
     {"CPU Vectors",       0x40C40000, 0x00010000, AddMem, SYS_MEM, SYS_MEM_CAP, BsCode, WRITE_BACK},
-    {"HLOS 1",            0x40C50000, 0x1F3B0000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK},
+    {"HLOS 1",            0x40C50000, 0x3B150000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK},
     {"UEFI FD",           0x50000000, 0x00200000, AddMem, SYS_MEM, SYS_MEM_CAP, BsCode, WRITE_BACK},
 
-    // ATF Reserved: inside 512 MB DRAM
+    // ATF Reserved
     {"ATF Reserved",      0x47D80000, 0x00050000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
-    // TEE Reserved: inside 512 MB DRAM
+    // TEE Reserved
     {"TEE Reserved",      0x57D00000, 0x00180000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
-    // Display Reserved: inside 512 MB DRAM (0x7BEE0000 would be outside on 512 MB)
-    {"Display Reserved",  0x5F000000, 0x00100000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, UNCACHED_UNBUFFERED_XN},
-    // SCP Reserved: inside 512 MB DRAM
+    // Display Reserved (covering both 2GB and 4GB LK framebuffer regions)
+    {"Display Reserved",  0x7BE00000, 0x01000000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, UNCACHED_UNBUFFERED_XN},
+    {"Display High",      0xFD000000, 0x02F00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, UNCACHED_UNBUFFERED_XN},
+    // SCP Reserved
     {"SCP Reserved",      0x5F100000, 0x00010000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
 
     /* Terminator for MMU */
