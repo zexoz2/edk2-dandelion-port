@@ -128,7 +128,7 @@ _Entry:
   b.ne  1b
   dsb   ish
 
- br    x5
+  br    x5
 
 
 _Dead:
